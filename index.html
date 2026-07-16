@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="20 道真实工作情境题，梳理你对稳定、自主、协作与试错的偏好，看清你更适合体制内、体制外，还是先试再选。"
+    />
+    <meta name="theme-color" content="#dfe9e8" />
+    <title>你更适合体制内还是体制外｜职业路线勘测</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="职业路线勘测首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>职业路线勘测</span>
+      </a>
+      <p class="header-index">ENVIRONMENT FIT / 20</p>
+      <button class="header-action" type="button" data-action="start">开始勘测</button>
+    </header>
+
+    <main id="app">
+      <section class="screen home-screen is-active" id="home" aria-labelledby="hero-title">
+        <div class="home-shell">
+          <div class="hero-copy">
+            <p class="route-label"><span>ROUTE 01</span><span>不是求职建议，是一次环境适配梳理</span></p>
+            <h1 id="hero-title">你更适合<br /><span class="hero-line"><em>体制内</em>，还是</span><br /><span class="hero-line"><em>体制外</em>？</span></h1>
+            <p class="hero-lead">
+              别只问“哪边更好”。用 20 个真实工作情境，看看稳定边界、自主空间、组织协同与试错方式，哪一项真正决定你的舒适区。
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button" data-action="start">
+                <span>开始路线勘测</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <p><strong>20</strong> 道题<br /><strong>4</strong> 类路线结果</p>
+            </div>
+            <p class="safety-note">结果用于自我观察，不等于职业定论，也不替代正式的生涯咨询。</p>
+          </div>
+
+          <div class="route-map" aria-label="体制内与体制外两条职业路线示意图">
+            <div class="map-grid" aria-hidden="true"></div>
+            <p class="map-caption">CAREER ROUTE SURVEY</p>
+            <div class="track track-a" aria-hidden="true"><span></span></div>
+            <div class="track track-b" aria-hidden="true"><span></span></div>
+            <div class="switch-point" aria-hidden="true"><i></i></div>
+            <p class="track-name track-name-a"><small>A</small>体制内<br /><span>秩序 · 长期 · 协同</span></p>
+            <p class="track-name track-name-b"><small>B</small>体制外<br /><span>自主 · 变化 · 回报</span></p>
+            <p class="map-note">不是二选一的判决<br />而是一张偏好地图</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen quiz-screen" id="quiz" aria-labelledby="question-title">
+        <div class="quiz-shell">
+          <div class="quiz-header">
+            <button class="back-button" id="back-button" type="button" aria-label="返回上一题">←</button>
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span id="progress-label">01 / 20</span>
+                <span>路线勘测中</span>
+                <span id="progress-percent">5%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1">
+                <span id="progress-bar"></span>
+                <i aria-hidden="true"></i>
+              </div>
+            </div>
+            <button class="close-button" type="button" data-action="home" aria-label="退出测试">×</button>
+          </div>
+
+          <div class="question-panel" id="question-panel">
+            <div class="question-index" aria-hidden="true"><span id="question-number">01</span><i></i></div>
+            <div class="question-content">
+              <p class="question-scene" id="question-scene">路线情境</p>
+              <h2 id="question-title">当工作路线出现分岔时，你通常会怎么选？</h2>
+              <p class="question-hint">请选择最接近你真实反应的一项，没有标准答案</p>
+              <div class="options" id="options" role="radiogroup" aria-labelledby="question-title"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen analysis-screen" id="analysis" aria-live="polite">
+        <div class="analysis-card">
+          <p class="section-label">ROUTE CALIBRATION</p>
+          <div class="analysis-switch" aria-hidden="true"><i></i><span></span></div>
+          <p class="analysis-value"><strong id="analysis-number">0</strong><span>%</span></p>
+          <h2 id="analysis-status">正在整理你的 20 次选择…</h2>
+          <div class="analysis-steps" id="analysis-steps"></div>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="result" aria-labelledby="result-title">
+        <div class="result-wrap">
+          <header class="result-header">
+            <p class="result-meta"><span>职业路线勘测报告</span><span id="report-date"></span></p>
+            <div class="result-title-row">
+              <div>
+                <p class="result-kicker">你的路线更接近</p>
+                <h2 id="result-title">稳定秩序型</h2>
+              </div>
+              <p class="result-signal"><span>主导信号</span><strong id="primary-score">0</strong><small>/ 100</small></p>
+            </div>
+            <p class="result-summary" id="result-summary"></p>
+          </header>
+
+          <section class="route-scores" aria-labelledby="score-heading">
+            <div class="section-heading">
+              <p>ROUTE SIGNALS</p>
+              <h3 id="score-heading">四条环境需求</h3>
+              <small>分数表示你对该类工作环境的偏好强度，不代表能力高低。</small>
+            </div>
+            <div class="score-list" id="score-list"></div>
+          </section>
+
+          <section class="insight-section">
+            <p class="section-rail" aria-hidden="true">观察</p>
+            <div>
+              <h3>为什么会得到这个结果</h3>
+              <blockquote id="result-insight"></blockquote>
+              <p id="result-detail"></p>
+            </div>
+          </section>
+
+          <section class="action-section">
+            <p class="section-rail" aria-hidden="true">下一站</p>
+            <div>
+              <h3>先验证，再决定</h3>
+              <ol id="action-list"></ol>
+            </div>
+          </section>
+
+          <section class="note-section">
+            <p class="section-rail" aria-hidden="true">提醒</p>
+            <strong id="result-reminder"></strong>
+          </section>
+
+          <div class="result-actions">
+            <button class="primary-button" type="button" data-action="restart"><span>重新勘测</span><span>↻</span></button>
+            <button class="secondary-button" id="copy-result" type="button">复制结果摘要</button>
+          </div>
+          <p class="result-disclaimer">本结果基于你的主观选择，仅用于理解工作环境偏好，不构成招考、求职或职业转换建议。做重要决定前，请结合个人能力、现实条件与充分的信息核验。</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
